@@ -34,11 +34,11 @@ Données de replay décompressées : texte `w|x|y|z` séparé par des virgules. 
 
 - REP-1 — Lire tous les champs ci-dessus ; un fichier tronqué ou invalide donne une erreur explicite, jamais un plantage.
 - REP-2 — Décompresser les données LZMA et reconstruire les temps **absolus** par somme cumulée des `w`.
-- REP-3 — Ignorer les images spéciales : l'image finale de graine aléatoire (`w = -12345`) et les images de début sans durée réelle **(à vérifier sur échantillon)**.
+- REP-3 — Ignorer les images spéciales : l'image finale de graine aléatoire (`w = -12345`) et les images de début. Constaté sur un replay stable réel : les premières images sont `(0, 256, -500)` puis `w = -1`, et la suivante a un temps négatif (le curseur avant le début de la musique). Les temps ne sont donc pas strictement croissants au début : trier ou écarter ces images avant l'interpolation.
 - REP-4 — Exposer la trajectoire comme une liste triée par temps de `(t_ms, x, y)`. Les touches (`z`) ne sont pas utilisées par le calcul.
 - REP-5 — Rejeter les replays qui ne sont pas en mode standard (message : « Seul le mode standard est pris en charge »).
 - REP-6 — Rejeter les replays sans données de curseur (par exemple certains replays en ligne incomplets).
-- REP-7 — Les temps du replay sont supposés exprimés dans le temps de la beatmap, y compris avec DT/HT → Q-10.
+- REP-7 — Les temps du replay sont exprimés dans le temps de la beatmap, y compris avec DT : aucune conversion (vérifié, voir Q-10).
 
 ## Critères d'acceptation
 

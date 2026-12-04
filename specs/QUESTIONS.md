@@ -21,7 +21,7 @@ Chaque question a une **réponse proposée par défaut**. Tant qu'elle n'est pas
 
 ## Lecture des fichiers et beatmaps
 
-- **Q-10 — Temps des replays avec DT/HT (et Wind Up/Down) ?** Défaut : les temps du replay sont en temps de beatmap, donc aucune conversion. À confirmer avec un replay DT réel avant le code.
+- **Q-10 — Temps des replays avec DT/HT (et Wind Up/Down) ?** ✅ **Tranché (vérifié le 04/12/2026)** : les temps du replay sont en temps de beatmap, aucune conversion. Sur un replay DT réel (stable, Natsukoi Hanabi Insane), l'écart moyen curseur–cercle est de 13,8 osu!px sans conversion (environ 0,4 rayon), contre 170 à 196 osu!px avec un facteur 1,5, 1/1,5, 0,75 ou 1/0,75. Le meilleur facteur trouvé par balayage est exactement 1,0. Restent à confirmer de la même façon : HT, et un replay lazer.
 - **Q-11 — Appliquer l'empilement d'osu! ?** Défaut : oui, comme le jeu l'affiche.
 - **Q-12 — Plusieurs dossiers osu! (stable et lazer en même temps) ?** Défaut : oui, deux emplacements possibles ; la recherche essaie les deux.
 - **Q-13 — Recherche des beatmaps dans lazer ?** Défaut : index maison (scan de `files/` + MD5, en cache) plutôt que lire `client.realm`, faute de bibliothèque Realm fiable en Rust.

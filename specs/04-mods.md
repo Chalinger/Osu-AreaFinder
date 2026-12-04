@@ -14,7 +14,7 @@ Champ de bits stable : NF=1, EZ=2, TD=4, HD=8, HR=16, SD=32, DT=64, RX=128, HT=2
 | Relax (RX) | Aucun : les clics sont déjà ignorés | Accepté |
 | HR | Miroir vertical des objets : `y' = 384 − y` ; CS ×1,3 (plafonné à 10) | Accepté |
 | EZ | CS ×0,5 | Accepté |
-| DT / NC | Vitesse ×1,5 : aucun effet si les temps du replay sont en temps de beatmap → Q-10 | Accepté |
+| DT / NC | Vitesse ×1,5 : aucun effet, les temps du replay sont en temps de beatmap (vérifié, Q-10) | Accepté |
 | HT | Vitesse ×0,75, même remarque | Accepté |
 | Autopilot (AP) | Le jeu déplace le curseur | **Rejeté** |
 | Autoplay, Cinema | Pas de joueur humain | **Rejeté** |
