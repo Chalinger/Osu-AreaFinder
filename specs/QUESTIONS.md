@@ -1,6 +1,6 @@
 # Questions et décisions
 
-**Statut au 05/12/2026 : toutes les questions sont tranchées par Victor.** Sauf mention « Décision », la réponse par défaut a été retenue telle quelle. Les incohérences I-1 à I-6 sont validées et leurs corrections appliquées.
+**Statut au 05/12/2026 : toutes les questions sont tranchées par Victor, sauf Q-87 (nouvelle).** Sauf mention « Décision », la réponse par défaut a été retenue telle quelle. Les incohérences I-1 à I-6 sont validées et leurs corrections appliquées.
 
 Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la signaler à Victor.
 
@@ -81,3 +81,4 @@ Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la 
 - **Q-85 — Visibilité sur le site ?** Défaut : visible par défaut une fois connecté, avec possibilité de se cacher. (Alternative plus prudente : invisible par défaut.)
   **Décision** : défaut retenu (visible une fois connecté), avec une option **« Profil public »** dans les paramètres de l'app pour choisir.
 - **Q-86 — Hébergement du serveur et du site ?** Défaut : à décider au moment du ticket serveur ; une offre simple type VPS ou PaaS avec PostgreSQL managé.
+- **Q-87 — Que se passe-t-il à la limite d'historique (500 / 2 000) ?** Défaut : la plus ancienne analyse est retirée du serveur (elle reste dans l'app locale). Désactiver « Inclure les replays » supprime les replays du serveur ; la réactiver au-delà de 500 analyses n'envoie que les replays des 500 plus récentes.
