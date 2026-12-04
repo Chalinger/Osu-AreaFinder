@@ -76,9 +76,9 @@ Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la 
 - **Q-81 — Durée de session ?** Défaut : 90 jours, renouvelée à chaque utilisation.
 - **Q-82 — Compte email + mot de passe ?** Défaut : pas en v1 ; connexion osu! uniquement (pas de mots de passe ni d'emails à gérer). À ajouter si des joueurs le demandent.
 - **Q-83 — Que synchronise-t-on ?** Défaut : profil et historique chiffré, jamais les fichiers replay.
-  **Décision** : les fichiers replay sont envoyés au serveur (un `.osr` pèse 20 à 200 Ko, déjà compressé), avec une option pour ne pas les inclure. Limite de l'historique du joueur, dans la base et sur le site : **500 analyses** si les replays sont inclus (**activé par défaut**), **2 000** sinon.
+  **Décision** : deux types d'analyses sur le serveur, chacune avec sa limite : **avec replay** (fichier `.osr` stocké, 20 à 200 Ko) : **500** max ; **sans replay** (résultats chiffrés seuls) : **1 500** max. L'option « Inclure les replays » (activée par défaut) décide du type des analyses envoyées **à partir de maintenant** ; changer d'option ne convertit pas les analyses déjà envoyées. Total maximum par joueur : **2 000** analyses, les deux types combinés.
 - **Q-84 — Le site liste-t-il aussi les joueurs souris ?** Défaut : oui, avec leur sensibilité et DPI.
 - **Q-85 — Visibilité sur le site ?** Défaut : visible par défaut une fois connecté, avec possibilité de se cacher. (Alternative plus prudente : invisible par défaut.)
   **Décision** : défaut retenu (visible une fois connecté), avec une option **« Profil public »** dans les paramètres de l'app pour choisir.
 - **Q-86 — Hébergement du serveur et du site ?** Défaut : à décider au moment du ticket serveur ; une offre simple type VPS ou PaaS avec PostgreSQL managé.
-- **Q-87 — Que se passe-t-il à la limite d'historique (500 / 2 000) ?** Défaut : la plus ancienne analyse est retirée du serveur (elle reste dans l'app locale). Désactiver « Inclure les replays » supprime les replays du serveur ; la réactiver au-delà de 500 analyses n'envoie que les replays des 500 plus récentes.
+- **Q-87 — Que se passe-t-il quand un type atteint sa limite (500 avec replay / 1 500 sans) ?** Défaut : la plus ancienne analyse de ce type est retirée du serveur et du site ; elle reste dans l'historique local de l'app.
