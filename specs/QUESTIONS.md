@@ -76,7 +76,7 @@ Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la 
 - **Q-81 — Durée de session ?** Défaut : 90 jours, renouvelée à chaque utilisation.
 - **Q-82 — Compte email + mot de passe ?** Défaut : pas en v1 ; connexion osu! uniquement (pas de mots de passe ni d'emails à gérer). À ajouter si des joueurs le demandent.
 - **Q-83 — Que synchronise-t-on ?** Défaut : profil et historique chiffré, jamais les fichiers replay.
-  **Décision** : envoyer aussi les fichiers replay si le serveur le supporte. Un `.osr` pèse généralement de 20 à 200 Ko (déjà compressé), donc c'est réaliste : replays stockés en stockage objet, avec un quota par joueur (par défaut 500 replays) ; si le quota est atteint, seuls les résultats chiffrés sont synchronisés.
+  **Décision** : les fichiers replay sont envoyés au serveur (un `.osr` pèse 20 à 200 Ko, déjà compressé), avec une option pour ne pas les inclure. Limite de l'historique du joueur, dans la base et sur le site : **500 analyses** si les replays sont inclus (**activé par défaut**), **2 000** sinon.
 - **Q-84 — Le site liste-t-il aussi les joueurs souris ?** Défaut : oui, avec leur sensibilité et DPI.
 - **Q-85 — Visibilité sur le site ?** Défaut : visible par défaut une fois connecté, avec possibilité de se cacher. (Alternative plus prudente : invisible par défaut.)
   **Décision** : défaut retenu (visible une fois connecté), avec une option **« Profil public »** dans les paramètres de l'app pour choisir.

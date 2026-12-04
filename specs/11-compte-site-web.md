@@ -14,7 +14,9 @@ L'app a **son propre compte**, distinct du compte osu!. Un **site web**, dévelo
 
 ## Synchronisation
 
-- CPT-6 — Données synchronisées : profil matériel (tablette et souris), réglages actuels, historique des analyses, et **les fichiers replay** analysés (Q-83). Les replays sont stockés en stockage objet avec un quota par joueur (par défaut 500) ; au-delà, seuls les résultats chiffrés sont synchronisés.
+- CPT-6 — Données synchronisées : profil matériel (tablette et souris), réglages actuels, historique des analyses et, par défaut, **les fichiers replay** analysés (stockage objet) (Q-83).
+- CPT-6b — Option « Inclure les replays » dans les paramètres, **activée par défaut**. Limite de l'historique du joueur, dans la base et sur le site : **500 analyses** avec les replays, **2 000** sans.
+- CPT-6c — Comportement à la limite : la plus ancienne analyse est retirée du serveur (proposition, à confirmer). Désactiver l'option supprime les replays du serveur ; la réactiver avec plus de 500 analyses n'envoie les replays que des 500 plus récentes (proposition, à confirmer).
 - CPT-7 — En cas de conflit (deux ordinateurs), la modification la plus récente l'emporte.
 - CPT-8 — Hors ligne, l'app fonctionne et synchronise au retour du réseau.
 
