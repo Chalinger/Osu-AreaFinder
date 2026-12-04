@@ -1,6 +1,8 @@
-# Questions ouvertes
+# Questions et décisions
 
-Chaque question a une **réponse proposée par défaut**. Tant qu'elle n'est pas tranchée, c'est le défaut qui s'applique dans les specs. Pour décider vite : répondre « OK » ou donner sa réponse, par numéro.
+**Statut au 05/12/2026 : toutes les questions sont tranchées par Victor.** Sauf mention « Décision », la réponse par défaut a été retenue telle quelle. Les incohérences I-1 à I-6 sont validées et leurs corrections appliquées.
+
+Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la signaler à Victor.
 
 ## Incohérences relevées dans la description
 
@@ -16,8 +18,10 @@ Chaque question a une **réponse proposée par défaut**. Tant qu'elle n'est pas
 ## Général
 
 - **Q-01 — Runtime et frontend ?** Défaut : **Tauri 2** (app de bureau en Rust) avec une interface **web (TypeScript + React)**, l'interface étant le cas où Rust est mal adapté et les maquettes Figma se reproduisant plus fidèlement en web. Moteur de calcul en crate Rust séparée. Serveur en Rust (**Axum** + **PostgreSQL**), site web avec la même stack front que l'app. Alternative 100 % Rust : Leptos ou Dioxus à la place de React.
+  **Décision** : défaut retenu. Le site web aura un **design réimaginé**, distinct de celui de l'app (il ne réutilise pas les écrans de l'app).
 - **Q-02 — Plateformes ?** Défaut : Windows en v1 ; macOS et Linux ensuite (lazer et OpenTabletDriver y existent).
 - **Q-03 — Langue de l'interface ?** Défaut : anglais et français dès la v1 (la communauté osu! est internationale), textes externalisés.
+  **Décision** : défaut retenu (EN + FR en v1). D'autres langues seront ajoutées plus tard, autant que possible : prévoir l'ajout d'une langue sans toucher au code.
 
 ## Lecture des fichiers et beatmaps
 
@@ -47,14 +51,18 @@ Chaque question a une **réponse proposée par défaut**. Tant qu'elle n'est pas
 ## Profil
 
 - **Q-50 — Un profil peut-il avoir tablette et souris ?** Défaut : un seul profil par installation, avec un mode actif ; les réglages des deux modes sont conservés.
+  **Décision** : l'app demande le mode (tablette ou souris) dans les **paramètres**, et le calcul se base sur ce réglage. Les réglages des deux modes sont conservés. Le site peut afficher **les deux** (tablette et souris) sur un même profil.
 - **Q-51 — Liste de modèles de tablette ?** Défaut : liste des modèles courants (Wacom, XP-Pen, Huion…) qui pré-remplit taille et résolution, plus « autre » en saisie libre.
+  **Décision** : défaut retenu, avec les modèles les plus populaires chez les joueurs osu! (liste dans [08](08-profil-et-unites.md)).
 - **Q-52 — Format de saisie de la zone ?** Défaut : Top/Bottom/Left/Right (maquette Figma), avec bascule vers largeur/hauteur/centre (format OpenTabletDriver).
 
 ## Interface
 
 - **Q-60 — Plusieurs replays dans une même analyse ?** Défaut : non en v1 ; prévu ensuite pour fiabiliser le résultat.
+  **Décision** : pas de multi-replay, ni en v1 ni prévu ensuite.
 - **Q-61 — Visualisation du nuage de points ?** Défaut : erreurs ramenées au centre (vue « cible »). Option plus tard : points sur le playfield.
 - **Q-62 — Doublons dans l'historique ?** Défaut : même replay + même section = remplace l'ancienne carte.
+  **Décision** : doublons acceptés. Chaque analyse crée sa propre carte, même pour un replay et une section déjà analysés.
 
 ## Driver
 
@@ -68,6 +76,8 @@ Chaque question a une **réponse proposée par défaut**. Tant qu'elle n'est pas
 - **Q-81 — Durée de session ?** Défaut : 90 jours, renouvelée à chaque utilisation.
 - **Q-82 — Compte email + mot de passe ?** Défaut : pas en v1 ; connexion osu! uniquement (pas de mots de passe ni d'emails à gérer). À ajouter si des joueurs le demandent.
 - **Q-83 — Que synchronise-t-on ?** Défaut : profil et historique chiffré, jamais les fichiers replay.
+  **Décision** : envoyer aussi les fichiers replay si le serveur le supporte. Un `.osr` pèse généralement de 20 à 200 Ko (déjà compressé), donc c'est réaliste : replays stockés en stockage objet, avec un quota par joueur (par défaut 500 replays) ; si le quota est atteint, seuls les résultats chiffrés sont synchronisés.
 - **Q-84 — Le site liste-t-il aussi les joueurs souris ?** Défaut : oui, avec leur sensibilité et DPI.
 - **Q-85 — Visibilité sur le site ?** Défaut : visible par défaut une fois connecté, avec possibilité de se cacher. (Alternative plus prudente : invisible par défaut.)
+  **Décision** : défaut retenu (visible une fois connecté), avec une option **« Profil public »** dans les paramètres de l'app pour choisir.
 - **Q-86 — Hébergement du serveur et du site ?** Défaut : à décider au moment du ticket serveur ; une offre simple type VPS ou PaaS avec PostgreSQL managé.

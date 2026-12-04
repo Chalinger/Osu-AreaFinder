@@ -27,14 +27,15 @@ C'est **l'aim** qui est évalué, pas la performance : les clics sont ignorés (
 - Analyse en direct pendant la partie : uniquement sur replays.
 - Évaluation de la précision rythmique (timing des clics).
 - Comparaison automatique de deux replays (avant/après un changement de zone).
+- Analyse combinant plusieurs replays (Q-60).
 
 ## Principes techniques
 
-- PRN-1 — **Rust partout**, sauf là où Rust est mal adapté (typiquement l'interface). → Q-01 (runtime et frontend encore à déterminer).
+- PRN-1 — **Rust partout**, sauf là où Rust est mal adapté (l'interface). Stack retenue (Q-01) : **Tauri 2** + interface **TypeScript/React** pour l'app ; serveur **Axum + PostgreSQL** ; site web en TypeScript/React avec un design propre au site.
 - PRN-2 — Toute la logique de calcul (parsing, échantillonnage, solveurs, conversions d'unités) vit dans une **bibliothèque Rust indépendante de l'interface**, testable seule avec de vrais fichiers `.osr`/`.osu`.
 - PRN-3 — L'app fonctionne **hors ligne et sans compte** pour l'analyse ; le compte et le site ne servent qu'à la synchronisation et au partage.
-- PRN-4 — Plateforme cible : → Q-02 (par défaut Windows d'abord).
-- PRN-5 — Langue de l'interface : → Q-03.
+- PRN-4 — Plateforme cible : Windows en v1, macOS et Linux ensuite (Q-02).
+- PRN-5 — Langue de l'interface : anglais et français en v1, textes externalisés pour ajouter d'autres langues facilement (Q-03).
 
 ## Critères d'acceptation globaux
 

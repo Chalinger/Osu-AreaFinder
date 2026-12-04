@@ -12,7 +12,7 @@ Ce fichier décrit les écrans et leur comportement. Le rendu visuel suivra `des
 - UI-3 — **Résumé du replay** : beatmap (titre, difficulté, créateur), joueur, date, mods, précision. Message clair si la beatmap est introuvable ou si un mod est rejeté.
 - UI-4 — **Choix de la section** : frise du replay avec densité d'objets, deux poignées début/fin, nombre de points retenus affiché en direct.
 - UI-5 — **Lancer le calcul** : bouton désactivé si le profil est incomplet ou s'il y a trop peu de points (avec la raison).
-- UI-6 — Pas de multi-replay en v1 : une analyse = un replay. → Q-60
+- UI-6 — Une analyse = un replay (pas de multi-replay, Q-60).
 
 ## Résultats
 
@@ -27,11 +27,11 @@ Ce fichier décrit les écrans et leur comportement. Le rendu visuel suivra `des
 - UI-12 — Chaque analyse terminée est enregistrée automatiquement dans le profil.
 - UI-13 — Liste de **cartes, triées par date** (plus récente en premier) : beatmap, date, mods, zone ou sensibilité avant → après, gain prédit.
 - UI-14 — Ouvrir une carte réaffiche le résultat complet, sans relancer le calcul.
-- UI-15 — Supprimer une carte est possible. Un même replay (même MD5) analysé deux fois sur la même section remplace l'ancienne carte. → Q-62
+- UI-15 — Supprimer une carte est possible. Les doublons sont acceptés : chaque analyse crée sa propre carte, même pour un replay déjà analysé (Q-62).
 
 ## Paramètres
 
-- UI-16 — Dossier(s) osu! et version, langue, unité par défaut, compte (connexion, déconnexion), options avancées du solveur (ratio libre, poids des fins de slider, seuil des aberrants).
+- UI-16 — Mode d'entrée (tablette ou souris), dossier(s) osu! et version, langue, unité par défaut, compte (connexion, déconnexion, option « Profil public »), options avancées du solveur (ratio libre, poids des fins de slider, seuil des aberrants).
 
 ## Critères d'acceptation
 
