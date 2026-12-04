@@ -1,6 +1,6 @@
 # Questions et décisions
 
-**Statut au 05/12/2026 : toutes les questions sont tranchées par Victor, sauf Q-87 (nouvelle).** Sauf mention « Décision », la réponse par défaut a été retenue telle quelle. Les incohérences I-1 à I-6 sont validées et leurs corrections appliquées.
+**Statut au 05/12/2026 : toutes les questions sont tranchées par Victor.** Sauf mention « Décision », la réponse par défaut a été retenue telle quelle. Les incohérences I-1 à I-6 sont validées et leurs corrections appliquées.
 
 Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la signaler à Victor.
 
@@ -82,3 +82,4 @@ Nouvelle question : ajouter une entrée Q-xx avec une réponse proposée, et la 
   **Décision** : défaut retenu (visible une fois connecté), avec une option **« Profil public »** dans les paramètres de l'app pour choisir.
 - **Q-86 — Hébergement du serveur et du site ?** Défaut : à décider au moment du ticket serveur ; une offre simple type VPS ou PaaS avec PostgreSQL managé.
 - **Q-87 — Que se passe-t-il quand un type atteint sa limite (500 avec replay / 1 500 sans) ?** Défaut : la plus ancienne analyse de ce type est retirée du serveur et du site ; elle reste dans l'historique local de l'app.
+  **Décision** : défaut retenu.
